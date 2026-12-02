@@ -1,0 +1,5 @@
+{
+    "model": "CNN",
+    "threshold": 0.6019755601882935,
+    "selection_rule": "Minimize FPR with recall >= 0.80"
+}

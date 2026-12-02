@@ -1,0 +1,12 @@
+datasets>=2.18
+ipykernel>=6.29
+jupyterlab>=4.2
+matplotlib>=3.8
+numpy>=1.26,<2
+pandas>=2.2
+scikit-learn>=1.4
+seaborn>=0.13
+tensorflow>=2.16
+torch>=2.2
+transformers>=4.40
+tqdm>=4.66
