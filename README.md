@@ -8,7 +8,7 @@ A research prototype for classifying comment toxicity and studying the trade-off
 
 ### Phase 1: neural-network baselines
 
-`phase1_deep_learning.ipynb` loads the Google Civil Comments dataset, prepares a stratified training sample, and compares an ANN, CNN, LSTM, and LSTM with attention. It selects a decision threshold using validation data, minimizing false-positive rate subject to a recall target.
+`phase1_deep_learning.ipynb` downloads Google Civil Comments from Hugging Face, prepares a stratified training sample, and compares an ANN, CNN, LSTM, and LSTM with attention. It selects a decision threshold using validation data, minimizing false-positive rate subject to a recall target.
 
 ### Phase 2: contextual transformer models
 
@@ -18,13 +18,13 @@ A research prototype for classifying comment toxicity and studying the trade-off
 
 The supplied project report records the fine-tuned DistilBERT model at **92.01% accuracy**, **0.7240 test PR-AUC**, **6.89% false-positive rate**, and **79.33% recall** on 95,502 test comments. It reports 6,117 fewer false positives than the CNN comparison, alongside 94 additional missed toxic comments. The reported recall is below the 80% validation target. These figures are transcribed from the supplied report and were not reproduced by rerunning training during repository preparation. The report also notes that preprocessing differed between phases, limiting direct causal comparisons.
 
-The checked-in `plots/` and `results/` contain compact Phase 1 aggregate artifacts. Raw comments, per-comment predictions, datasets, and model weights are not included.
+The checked-in `plots/` and `results/` contain compact Phase 1 aggregate artifacts. Per-comment predictions and model weights are not included.
 
 ## Dataset and privacy
 
-The notebooks use [Google Civil Comments](https://huggingface.co/datasets/google/civil_comments). Review the dataset card and its terms before use. The dataset contains user-generated text, including potentially offensive content, and is intentionally not stored in this repository.
+The notebooks use [Google Civil Comments on Hugging Face](https://huggingface.co/datasets/google/civil_comments). The dataset is **not included in this repository**. Running Phase 1 downloads the train, validation, and test splits through Hugging Face Datasets into the local, Git-ignored `data/` directory. Phase 1 also creates the sample indices and model artifacts used by Phase 2.
 
-Running Phase 1 downloads the dataset through Hugging Face Datasets and writes full `train.csv`, `validation.csv`, and `test.csv` splits under the local `data/` directory. Phase 2 reads those files and `data/sampled_indices.npy`. Local data, cached Arrow files, checkpoints, and trained weights are excluded by `.gitignore`.
+The dataset contains real user-written comments, including potentially offensive content. Review the dataset card and its terms before use. Do not publish downloaded comment text, per-comment predictions, or other user-generated content.
 
 ## Run locally
 
@@ -38,7 +38,7 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-In Jupyter, run `phase1_deep_learning.ipynb` from top to bottom first. Then run `phase2_distilbert.ipynb`. The first run downloads the dataset and model assets and may require substantial disk space and compute time.
+In Jupyter, run `phase1_deep_learning.ipynb` from top to bottom first. Its first data-loading step downloads and writes the local splits. Then run `phase2_distilbert.ipynb`. Training and downloading require substantial disk space and compute time; a compatible GPU is recommended, especially for Phase 2.
 
 ## Repository contents
 
@@ -48,7 +48,7 @@ In Jupyter, run `phase1_deep_learning.ipynb` from top to bottom first. Then run 
 - `results/` — aggregate Phase 1 metrics and training summaries
 - `requirements.txt` — Python dependencies
 
-Notebook outputs have been cleared so comment text and large rendered outputs are not embedded in the notebooks. The supplied Word report is omitted because it contains a personal-name attribution and quoted user-generated content; the assignment brief is also not included.
+Notebook outputs have been cleared so comment text and large rendered outputs are not embedded in the notebooks. Downloaded datasets, cached files, model checkpoints, and per-comment outputs are excluded. The supplied Word report is omitted because it contains a personal-name attribution and quoted user-generated content; the assignment brief is also not included.
 
 ## Limitations
 

@@ -3,8 +3,7 @@ __pycache__/
 .ipynb_checkpoints/
 .vscode/
 
-# Source data and generated splits
-data/
+# Redundant raw source copies and generated cache formats
 civil_comments/
 *.jsonl
 *.arrow
@@ -13,6 +12,9 @@ civil_comments/
 train.csv
 test.csv
 validation.csv
+
+# Downloaded dataset, cache, and generated sample indices
+/data/
 
 # Local checkpoints and model weights
 models/
